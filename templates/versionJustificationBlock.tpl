@@ -1,20 +1,21 @@
-<div class="item versionJustification">
-	<h2 class="label">
-        {translate key="plugins.generic.authorVersion.versionJustification"}
-    </h2>
-	<div class="value">
-        {$versionJustification|escape}
-    </div>
-</div>
-
-<script>
-    function insertAfter(newNode, referenceNode) {ldelim}
-        referenceNode.parentNode.insertBefore(newNode, referenceNode.nextSibling);
-    {rdelim}
-    
-    const publishedBlock = document.getElementsByClassName("item published")[0];
-    const justificationBlock = document.getElementsByClassName('item versionJustification')[0];
-    if (publishedBlock && justificationBlock) {ldelim}
-        insertAfter(justificationBlock, publishedBlock);
-    {rdelim}
-</script>
+<section class="item versionJustification" aria-labelledby="versionJustificationLabel">
+	<div class="versionJustification__content">
+		<h2 class="label" id="versionJustificationLabel">
+			{translate key="plugins.generic.authorVersion.versionJustification"}
+		</h2>
+		<div class="value versionJustification__text" id="versionJustificationText">
+			{$versionJustification|escape}
+		</div>
+		<button
+			type="button"
+			class="versionJustification__toggle"
+			aria-controls="versionJustificationText"
+			aria-expanded="false"
+			data-show-more-label="{translate|escape key="plugins.generic.authorVersion.versionJustification.showMore"}"
+			data-show-less-label="{translate|escape key="plugins.generic.authorVersion.versionJustification.showLess"}"
+			hidden
+		>
+			{translate key="plugins.generic.authorVersion.versionJustification.showMore"}
+		</button>
+	</div>
+</section>

@@ -43,6 +43,7 @@ class AuthorVersionPlugin extends GenericPlugin
             Hook::add('Schema::get::publication', [$this, 'addOurFieldsToPublicationSchema']);
             Hook::add('Publication::version', [$this, 'preventsDuplicationOfVersionJustification']);
             Hook::add('Publication::validate', [$this, 'validateLockedPublicationRelation']);
+            Hook::add('TemplateManager::display', [$this, 'loadResourcesToPreprintPage']);
             Hook::add('Templates::Preprint::Details', [$this, 'showVersionJustificationOnPreprintDetails']);
             Hook::add('Dashboard::views', [$this, 'addNewVersionSubmissionViews']);
             Hook::add('Submission::Collector', [NewVersionSubmissionFilter::class, 'filterQuery']);
@@ -255,6 +256,18 @@ class AuthorVersionPlugin extends GenericPlugin
             'priority' => TemplateManager::STYLE_SEQUENCE_LATE + 2,
         ]);
         $templateMgr->addStyleSheet('authorVersionWorkflow', $request->getBaseUrl() . '/' . $this->getPluginPath() . '/styles/workflow.css', ['contexts' => ['backend']]);
+        return false;
+    }
+
+    public function loadResourcesToPreprintPage($hookName, $params)
+    {
+        [$templateMgr, $template] = $params;
+        if ($template !== 'frontend/pages/preprint.tpl') {
+            return false;
+        }
+        $pluginUrl = Application::get()->getRequest()->getBaseUrl() . '/' . $this->getPluginPath();
+        $templateMgr->addStyleSheet('authorVersionJustification', $pluginUrl . '/styles/versionJustification.css', ['contexts' => ['frontend']]);
+        $templateMgr->addJavaScript('authorVersionJustification', $pluginUrl . '/js/versionJustification.js', ['contexts' => ['frontend']]);
         return false;
     }
 
