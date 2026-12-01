@@ -17,7 +17,7 @@ describe('Author Version - Delete versions', function () {
 
     function step1() {
         cy.get('input[id^="checklist-"]').click({ multiple: true });
-        cy.get('input[id=privacyConsent]').click();
+        cy.get('input[name=privacyConsent]').click();
         cy.get('button.submitFormButton').click();
     }
 
