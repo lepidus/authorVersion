@@ -39,6 +39,7 @@ class AuthorVersionPlugin extends GenericPlugin
             Hook::add('Dispatcher::dispatch', [$this, 'setupAuthorVersionHandler']);
             Hook::add('Schema::get::publication', [$this, 'addOurFieldsToPublicationSchema']);
             Hook::add('Publication::version', [$this, 'preventsDuplicationOfVersionJustification']);
+            Hook::add('TemplateManager::display', [$this, 'loadResourcesToPreprintPage']);
             Hook::add('Templates::Preprint::Details', [$this, 'showVersionJustificationOnPreprintDetails']);
             Hook::add('TemplateManager::display', [$this, 'addNewVersionSubmissionTab']);
             Hook::add('Submission::Collector', [$this, 'modifySubmissionCollector']);
@@ -241,6 +242,32 @@ class AuthorVersionPlugin extends GenericPlugin
         $router->setHandler($handler);
         $handler->getApp()->run();
         exit;
+    }
+
+    public function loadResourcesToPreprintPage($hookName, $params)
+    {
+        $templateMgr = $params[0];
+        $template = $params[1];
+
+        if ($template != 'frontend/pages/preprint.tpl') {
+            return false;
+        }
+
+        $request = Application::get()->getRequest();
+        $pluginUrl = $request->getBaseUrl() . '/' . $this->getPluginPath();
+
+        $templateMgr->addStyleSheet(
+            'authorVersionJustification',
+            $pluginUrl . '/styles/versionJustification.css',
+            ['contexts' => ['frontend']]
+        );
+        $templateMgr->addJavaScript(
+            'authorVersionJustification',
+            $pluginUrl . '/js/versionJustification.js',
+            ['contexts' => ['frontend']]
+        );
+
+        return false;
     }
 
     public function showVersionJustificationOnPreprintDetails($hookName, $params)

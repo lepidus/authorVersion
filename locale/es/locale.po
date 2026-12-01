@@ -24,6 +24,12 @@ msgstr "Enviar Nueva Versión"
 msgid "plugins.generic.authorVersion.versionJustification"
 msgstr "Justificación de la versión"
 
+msgid "plugins.generic.authorVersion.versionJustification.showMore"
+msgstr "Mostrar más"
+
+msgid "plugins.generic.authorVersion.versionJustification.showLess"
+msgstr "Mostrar menos"
+
 msgid "plugins.generic.authorVersion.lastVersionJustification"
 msgstr "Justificativa de la última versión enviada"
 
