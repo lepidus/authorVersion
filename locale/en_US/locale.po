@@ -23,6 +23,12 @@ msgstr "Submit New Version"
 msgid "plugins.generic.authorVersion.versionJustification"
 msgstr "Version justification"
 
+msgid "plugins.generic.authorVersion.versionJustification.showMore"
+msgstr "Show more"
+
+msgid "plugins.generic.authorVersion.versionJustification.showLess"
+msgstr "Show less"
+
 msgid "plugins.generic.authorVersion.lastVersionJustification"
 msgstr "Justification of the last version submitted"
 

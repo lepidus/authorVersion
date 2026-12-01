@@ -77,6 +77,10 @@ describe('Author Version - Submit new version', function () {
         cy.get('.pkpHeader__actions a:contains("View")').click();
         cy.get('h2:contains("Version justification")');
         cy.contains(finalVersionJustification);
+        cy.get('.main_entry .item.authors + .item.versionJustification')
+            .should('contain', finalVersionJustification);
+        cy.get('.entry_details .item.versionJustification').should('not.exist');
+        cy.get('.versionJustification__toggle').should('not.be.visible');
     });
     it('Checks if version submission works if performed just after version creation', function () {
         cy.login('zwoods', null, 'publicknowledge');
