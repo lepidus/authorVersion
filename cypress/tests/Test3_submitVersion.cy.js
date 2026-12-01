@@ -4,7 +4,7 @@ describe('Author Version - Submit new version', function () {
     let submissionTitle = 'Submission for testing Author Version plugin';
     let firstVersionJustification = 'created to test';
     let secondVersionJustification = 'created to test the plugin';
-    let finalVersionJustification = 'Version was created to test the Author Version plugin';
+    let finalVersionJustification = 'Version was created to test the Author Version plugin. '.repeat(10).trim();
 
     it('Submit new version to moderators', function () {
         cy.login('zwoods', null, 'publicknowledge');
@@ -62,7 +62,18 @@ describe('Author Version - Submit new version', function () {
         cy.get('.main_entry .item.authors + .item.versionJustification')
             .should('contain', finalVersionJustification);
         cy.get('.entry_details .item.versionJustification').should('not.exist');
-        cy.get('.versionJustification__toggle').should('not.be.visible');
+        cy.get('.versionJustification__text').should('have.class', 'is-collapsed');
+        cy.get('.versionJustification__toggle')
+            .should('be.visible')
+            .and('have.attr', 'aria-expanded', 'false')
+            .and('contain', 'Show more')
+            .click();
+        cy.get('.versionJustification__text').should('not.have.class', 'is-collapsed');
+        cy.get('.versionJustification__toggle')
+            .should('have.attr', 'aria-expanded', 'true')
+            .and('contain', 'Show less')
+            .click();
+        cy.get('.versionJustification__text').should('have.class', 'is-collapsed');
     });
     it('Checks if version submission works if performed just after version creation', function () {
         cy.login('zwoods', null, 'publicknowledge');
