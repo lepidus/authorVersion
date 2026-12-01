@@ -39,7 +39,8 @@ class AuthorVersionPlugin extends GenericPlugin
             Hook::add('Dispatcher::dispatch', [$this, 'setupAuthorVersionHandler']);
             Hook::add('Schema::get::publication', [$this, 'addOurFieldsToPublicationSchema']);
             Hook::add('Publication::version', [$this, 'preventsDuplicationOfVersionJustification']);
-            Hook::add('Templates::Preprint::Details', [$this, 'showVersionJustificationOnPreprintDetails']);
+            Hook::add('TemplateManager::display', [$this, 'loadResourcesToPreprintPage']);
+            Hook::add('Templates::Preprint::Main', [$this, 'showVersionJustificationOnPreprintMain']);
             Hook::add('TemplateManager::display', [$this, 'addNewVersionSubmissionTab']);
             Hook::add('Submission::Collector', [$this, 'modifySubmissionCollector']);
         }
@@ -243,7 +244,26 @@ class AuthorVersionPlugin extends GenericPlugin
         exit;
     }
 
-    public function showVersionJustificationOnPreprintDetails($hookName, $params)
+    public function loadResourcesToPreprintPage($hookName, $params)
+    {
+        $templateMgr = $params[0];
+        $template = $params[1];
+
+        if ($template != 'frontend/pages/preprint.tpl') {
+            return false;
+        }
+
+        $request = Application::get()->getRequest();
+        $templateMgr->addStyleSheet(
+            'authorVersionJustification',
+            $request->getBaseUrl() . '/' . $this->getPluginPath() . '/styles/versionJustification.css',
+            ['contexts' => ['frontend']]
+        );
+
+        return false;
+    }
+
+    public function showVersionJustificationOnPreprintMain($hookName, $params)
     {
         $templateMgr = $params[1];
         $output = &$params[2];
@@ -253,7 +273,7 @@ class AuthorVersionPlugin extends GenericPlugin
         $version = $publication->getData('version');
         $versionJustification = $publication->getData('versionJustification');
 
-        if ($version > 1 and !is_null($versionJustification)) {
+        if ($version > 1 and trim((string) $versionJustification) !== '') {
             $templateMgr->assign('versionJustification', $versionJustification);
             $output .= $templateMgr->fetch($this->getTemplateResource('versionJustificationBlock.tpl'));
         }
