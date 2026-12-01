@@ -1,4 +1,8 @@
 describe('Author Version - Submission relations updating', function () {
+    beforeEach(function () {
+        cy.logout();
+    });
+
     let publishedArticleDoi = 'https://doi.org/10.1234/Non-existentDoi';
 
     it('Author can change relations on posted preprint version', function () {
