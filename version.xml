@@ -12,8 +12,8 @@
 <version>
 	<application>authorVersion</application>
 	<type>plugins.generic</type>
-	<release>2.0.3.3</release>
-	<date>2026-12-01</date>
+	<release>2.0.3.4</release>
+	<date>2026-12-02</date>
 	<lazy-load>1</lazy-load>
 	<class>AuthorVersionPlugin</class>
 </version>
