@@ -30,7 +30,7 @@
 
     const authorsBlock = block.parentElement.querySelector(':scope > .item.authors');
     if (authorsBlock) {
-        authorsBlock.after(block);
+        authorsBlock.before(block);
     }
 
     function overflowsWhenCollapsed() {

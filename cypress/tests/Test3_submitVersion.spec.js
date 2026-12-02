@@ -77,8 +77,10 @@ describe('Author Version - Submit new version', function () {
         cy.get('.pkpHeader__actions a:contains("View")').click();
         cy.get('h2:contains("Version justification")');
         cy.contains(finalVersionJustification);
-        cy.get('.main_entry .item.authors + .item.versionJustification')
-            .should('contain', finalVersionJustification);
+        cy.get('.main_entry .item.versionJustification')
+            .should('contain', finalVersionJustification)
+            .next()
+            .should('have.class', 'authors');
         cy.get('.entry_details .item.versionJustification').should('not.exist');
         cy.get('.versionJustification__text').should('have.class', 'is-collapsed');
         cy.get('.versionJustification__toggle')
