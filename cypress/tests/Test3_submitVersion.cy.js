@@ -59,8 +59,10 @@ describe('Author Version - Submit new version', function () {
         });
         cy.get('h2:contains("Version justification")');
         cy.contains(finalVersionJustification);
-        cy.get('.main_entry .item.versionJustification + .item.authors')
-            .should('contain', finalVersionJustification);
+        cy.get('.main_entry .item.versionJustification')
+            .should('contain', finalVersionJustification)
+            .next()
+            .should('have.class', 'authors');
         cy.get('.entry_details .item.versionJustification').should('not.exist');
         cy.get('.versionJustification__text').should('have.class', 'is-collapsed');
         cy.get('.versionJustification__toggle')
